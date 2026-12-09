@@ -1,0 +1,127 @@
+.news-calendar-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 238px;
+  align-items: start;
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+.news-calendar-feed { min-width: 0; }
+.news-calendar-layout .news-list { margin-top: 0; }
+.news-calendar {
+  width: 238px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  color: #000;
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: 0.78rem;
+}
+.news-calendar-face {
+  padding: 8px 6px 10px;
+  border: 3px solid var(--theme-color);
+  border-radius: 18px;
+}
+.news-calendar-controls {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 42px 20px;
+  align-items: center;
+  gap: 3px;
+  margin-bottom: 0.6rem;
+}
+.news-calendar button, .news-calendar select, .news-calendar input {
+  font: inherit;
+  color: inherit;
+}
+.news-calendar-controls button {
+  border: 0;
+  background: transparent;
+  font-size: 1.25rem;
+  line-height: 26px;
+  padding: 0;
+  cursor: pointer;
+}
+.news-calendar-controls select, .news-calendar-controls input {
+  width: 100%;
+  min-width: 0;
+  height: 26px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.news-calendar-controls select {
+  appearance: none;
+  text-align: center;
+  cursor: pointer;
+}
+.news-calendar-controls input { appearance: textfield; }
+.news-calendar-controls input::-webkit-inner-spin-button { appearance: none; }
+.news-calendar-weekdays, .news-calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  justify-items: center;
+  gap: 4px 0;
+  text-align: center;
+}
+.news-calendar-weekdays {
+  margin-bottom: 5px;
+  font-size: 0.65rem;
+}
+.news-calendar-day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 0.75rem;
+  line-height: 1;
+}
+.news-calendar-day.has-news {
+  background: var(--theme-color);
+  color: #000;
+  font-weight: 600;
+  cursor: pointer;
+}
+.news-calendar-day.is-today {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.news-calendar-day[aria-pressed="true"], .news-calendar-day.has-news:hover {
+  background: var(--theme-color);
+  color: #000;
+  outline: 2px solid var(--theme-color);
+  outline-offset: 2px;
+}
+.news-calendar button:focus-visible, .news-calendar select:focus-visible, .news-calendar input:focus-visible {
+  outline: 2px solid var(--theme-color);
+  outline-offset: 3px;
+}
+.news-calendar-controls button:hover { color: var(--theme-color); }
+.news-calendar-controls button:disabled { opacity: 0.3; cursor: default; }
+.news-calendar-details { margin-top: 0.75rem; }
+.news-calendar-details:empty { display: none; }
+.news-calendar-details > p, .news-calendar-month-notes > p { margin: 0; font-size: 0.75rem; line-height: 1.5; }
+.news-calendar-entry + .news-calendar-entry { margin-top: 0.7rem; }
+.news-calendar-entry-date { color: var(--theme-color); font-size: 0.7rem; margin-bottom: 0.2rem; }
+.news-calendar .news-text, #news .news-calendar .news-text {
+  color: #000 !important;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+.news-calendar-month-notes:empty { display: none; }
+.news-calendar-month-notes { margin-top: 0.75rem; }
+.news-calendar-month-notes > p { margin-bottom: 0.5rem; }
+body.dark-theme .news-calendar { color: #fff; }
+body.dark-theme .news-calendar select option { background: #000; color: #fff; }
+body.dark-theme .news-calendar .news-text, body.dark-theme #news .news-calendar .news-text { color: #fff !important; }
+@media (max-width: 899.98px) {
+  .news-calendar-layout { grid-template-columns: minmax(0, 1fr); }
+}

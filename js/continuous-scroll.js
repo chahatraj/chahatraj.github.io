@@ -232,6 +232,7 @@
   };
 
   var initializeNews = function(root) {
+    if (window.initializeNewsCalendar) window.initializeNewsCalendar(root);
     var list = root.querySelector('.news-list');
     if (!list) return;
 
