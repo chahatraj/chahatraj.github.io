@@ -1,0 +1,62 @@
+.site-analytics-controls {
+  padding: 0.8rem 1rem;
+  color: #625b65;
+  text-align: center;
+  font: 13px/1.5 system-ui, sans-serif;
+}
+.site-analytics-controls button,
+.site-analytics-controls a {
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+}
+.site-analytics-controls button {
+  border: 0;
+  background: transparent;
+  padding: 0 0.5rem;
+  cursor: pointer;
+}
+.site-analytics-choice {
+  position: fixed;
+  z-index: 10000;
+  right: 1rem;
+  bottom: 1rem;
+  width: min(380px, calc(100vw - 2rem));
+  box-sizing: border-box;
+  padding: 1rem 1.15rem;
+  border: 1px solid #b8aebc;
+  border-radius: 10px;
+  background: #fffdfb;
+  color: #302b33;
+  box-shadow: 0 4px 24px #302b3320;
+  font: 14px/1.5 system-ui, sans-serif;
+}
+.site-analytics-choice[hidden] { display: none; }
+.site-analytics-choice h2 { margin: 0 0 0.4rem; font: 600 16px/1.4 system-ui, sans-serif; color: inherit; }
+.site-analytics-choice p { margin: 0 0 0.8rem; font: inherit; color: inherit; }
+.site-analytics-choice a { color: #74406f; text-decoration: underline; }
+.site-analytics-choice > div { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.site-analytics-choice button {
+  border: 1px solid #86738b;
+  border-radius: 5px;
+  padding: 0.4rem 0.7rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+.site-analytics-choice button:disabled { opacity: 0.6; cursor: default; }
+.site-analytics-choice button:focus-visible,
+.site-analytics-controls button:focus-visible,
+.site-analytics-controls a:focus-visible { outline: 2px solid #8e4585; outline-offset: 3px; }
+body.dark-theme .site-analytics-choice,
+html.dark-theme .site-analytics-choice { background: #28232d; color: #f4edf6; border-color: #95869e; }
+body.dark-theme .site-analytics-choice a,
+html.dark-theme .site-analytics-choice a { color: #ddb7dc; }
+body.dark-theme .site-analytics-controls,
+html.dark-theme .site-analytics-controls { color: #c4b8cb; }
+.privacy-page { max-width: 720px; margin: 3rem auto; padding: 0 1.25rem; color: #302b33; font: 17px/1.7 system-ui, sans-serif; }
+.privacy-page h1 { font-size: 2rem; line-height: 1.2; }
+.privacy-page h2 { margin-top: 2rem; font-size: 1.2rem; }
+.privacy-page a { color: #74406f; text-decoration: underline; }
+@media (max-width: 480px) { .site-analytics-choice { right: 0.6rem; bottom: 0.6rem; width: calc(100vw - 1.2rem); } }
