@@ -69,19 +69,14 @@
   }
 
   function createController(win, doc) {
-    var consent = 'unknown';
+    var consent = 'denied';
     var initialized = false;
     var sectionTimers = new Map();
     var viewed = new Set();
     var privacySignal = win.navigator.globalPrivacyControl === true || win.navigator.doNotTrack === '1';
-    var panel;
-    var settings;
-    try {
-      var saved = win.localStorage.getItem(consentKey);
-      if (saved === 'granted' || saved === 'denied') consent = saved;
-    } catch (error) {}
-    if (privacySignal) consent = 'denied';
-    win['ga-disable-' + measurementId] = consent !== 'granted';
+    var savedDenial = false;
+    try { savedDenial = win.localStorage.getItem(consentKey) === 'denied'; } catch (error) {}
+    win['ga-disable-' + measurementId] = true;
 
     function command() { win.dataLayer.push(arguments); }
 
@@ -117,18 +112,11 @@
     }
 
     function start() {
-      win['ga-disable-' + measurementId] = false;
-      if (initialized) {
-        win.gtag('consent', 'update', { analytics_storage: 'granted' });
-        checkSections();
-        return;
-      }
+      if (initialized || privacySignal || savedDenial) return;
       initialized = true;
+      win['ga-disable-' + measurementId] = false;
       win.dataLayer = win.dataLayer || [];
       win.gtag = command;
-      win.gtag('consent', 'default', {
-        analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
-      });
       var pageUrl = cleanUrl(win.location.href, win.location.href, false);
       var referrer = cleanUrl(doc.referrer || '', win.location.href, false);
       var config = {
@@ -147,10 +135,22 @@
       if (new URL(win.location.href).searchParams.get('analytics_debug') === '1') config.debug_mode = true;
       win.gtag('set', config);
       win.gtag('js', new Date());
+      win.__startRegionalAnalytics = activate;
       var script = doc.createElement('script');
       script.async = true;
       script.src = 'https://www.googletagmanager.com/gtm.js?id=' + containerId;
       doc.head.appendChild(script);
+    }
+
+    function activate() {
+      if (!initialized || privacySignal || savedDenial || consent === 'granted') return;
+      consent = 'granted';
+      win['ga-disable-' + measurementId] = false;
+      doc.addEventListener('click', handleClick);
+      win.addEventListener('scroll', checkSections, { passive: true });
+      win.addEventListener('resize', checkSections, { passive: true });
+      doc.addEventListener('visibilitychange', function() { clearTimers(); checkSections(); });
+      if (win.MutationObserver) new win.MutationObserver(checkSections).observe(doc.getElementById('colorlib-main') || doc.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
       checkSections();
     }
 
@@ -164,20 +164,6 @@
       });
     }
 
-    function setConsent(value) {
-      consent = privacySignal ? 'denied' : value;
-      try { win.localStorage.setItem(consentKey, consent); } catch (error) {}
-      if (consent === 'granted') start();
-      else {
-        win['ga-disable-' + measurementId] = true;
-        clearTimers();
-        if (initialized) win.gtag('consent', 'update', { analytics_storage: 'denied' });
-        removeCookies();
-      }
-      if (panel) panel.hidden = true;
-      if (settings) settings.focus({ preventScroll: true });
-    }
-
     function handleClick(event) {
       if (consent !== 'granted' || !event.target.closest) return;
       var link = event.target.closest('a[href]');
@@ -188,48 +174,20 @@
     }
 
     function handleStorage(event) {
-      if (event.key === consentKey || event.key === null) {
-        setConsent(event.newValue === 'granted' ? 'granted' : 'denied');
-      }
+      if (event.key !== consentKey || event.newValue !== 'denied') return;
+      savedDenial = true;
+      consent = 'denied';
+      win['ga-disable-' + measurementId] = true;
+      clearTimers();
+      removeCookies();
     }
 
     function mount() {
-      var stylesheet = doc.createElement('link');
-      stylesheet.rel = 'stylesheet';
-      stylesheet.href = '/css/site-analytics.css?v=1';
-      doc.head.appendChild(stylesheet);
-      var controls = doc.createElement('div');
-      controls.className = 'site-analytics-controls';
-      controls.setAttribute('data-analytics-controls', '');
-      controls.innerHTML = '<button type="button" class="site-analytics-settings">Analytics settings</button> <a href="/privacy.html">Privacy</a>';
-      doc.body.appendChild(controls);
-      settings = controls.querySelector('button');
-      panel = doc.createElement('aside');
-      panel.className = 'site-analytics-choice';
-      panel.setAttribute('data-analytics-controls', '');
-      panel.setAttribute('role', 'region');
-      panel.setAttribute('aria-labelledby', 'site-analytics-title');
-      panel.innerHTML = '<h2 id="site-analytics-title">Optional analytics</h2><p>Allow Google Analytics to measure visits, approximate location, and clicks on this website? <a href="/privacy.html">Privacy details</a></p><div><button type="button" data-choice="granted">Allow analytics</button><button type="button" data-choice="denied">No thanks</button></div>';
-      if (privacySignal) {
-        panel.querySelector('p').textContent = 'Analytics is off because your browser sends a privacy preference.';
-        panel.querySelector('[data-choice="granted"]').disabled = true;
-      }
-      panel.hidden = consent !== 'unknown';
-      doc.body.appendChild(panel);
-      settings.addEventListener('click', function() { panel.hidden = false; panel.querySelector('[data-choice="denied"]').focus(); });
-      panel.querySelectorAll('[data-choice]').forEach(function(button) {
-        button.addEventListener('click', function() { setConsent(button.getAttribute('data-choice')); });
-      });
-      doc.addEventListener('click', handleClick);
-      win.addEventListener('scroll', checkSections, { passive: true });
-      win.addEventListener('resize', checkSections, { passive: true });
       win.addEventListener('storage', handleStorage);
-      doc.addEventListener('visibilitychange', function() { clearTimers(); checkSections(); });
-      if (win.MutationObserver) new win.MutationObserver(checkSections).observe(doc.getElementById('colorlib-main') || doc.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
-      if (consent === 'granted') start();
+      start();
     }
 
-    return { mount: mount, setConsent: setConsent, checkSections: checkSections, handleClick: handleClick, handleStorage: handleStorage, getConsent: function() { return consent; } };
+    return { mount: mount, activate: activate, checkSections: checkSections, handleClick: handleClick, handleStorage: handleStorage, getConsent: function() { return consent; } };
   }
 
   if (typeof module === 'object' && module.exports) module.exports = { cleanUrl: cleanUrl, classifyLink: classifyLink, isSectionVisible: isSectionVisible, createController: createController };
