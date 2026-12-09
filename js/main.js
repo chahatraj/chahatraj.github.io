@@ -361,6 +361,7 @@ document.addEventListener('DOMContentLoaded', function() {
 				'<span>Last updated on <span class="site-footer-date">' + updatedDate + '</span></span>' +
 				'<span class="site-footer-separator">·</span>' +
 				'<span>Made with <span class="site-footer-heart" aria-label="heart"></span></span>' +
+				'<span class="site-footer-separator">·</span><a href="/privacy.html">Privacy</a>' +
 			'</footer>'
 		);
 	};
