@@ -72,7 +72,9 @@ test('unknown and denied consent do not create Google requests, events, or repla
   h.controller.setConsent('granted');
   assert.equal(h.scripts.length, 1);
   assert.equal(h.events().length, 0);
-  const config = h.win.dataLayer.find(args => args[0] === 'config')[2];
+  const config = h.win.dataLayer.find(args => args[0] === 'set')[1];
+  assert.equal(h.scripts[0].src, 'https://www.googletagmanager.com/gtm.js?id=GTM-57ZXQW6V');
+  assert.deepEqual(h.win.dataLayer.map(args => args[0]), ['consent', 'set', 'js']);
   assert.equal(config.page_location, 'https://chahatraj.github.io/');
   assert.equal(config.page_referrer, 'https://example.org/');
   assert.equal(config.allow_google_signals, false);
@@ -96,7 +98,7 @@ test('nested or dynamically inserted links emit one standard event each, and wit
   assert.match(h.doc.cookie, /Max-Age=0/);
   h.controller.setConsent('granted');
   assert.equal(h.scripts.length, 1);
-  assert.equal(h.win.dataLayer.filter(args => args[0] === 'config').length, 1);
+  assert.equal(h.win.dataLayer.filter(args => args[0] === 'set').length, 1);
 });
 
 test('privacy signals override a saved grant and prevent tag loading', () => {
@@ -123,7 +125,7 @@ test('standard campaign labels survive URL cleaning without passing unknown quer
   const h = harness();
   h.win.location = new URL(home + '&utm_source=linkedin&utm_medium=social&utm_campaign=job_market&email=private@example.org');
   h.controller.setConsent('granted');
-  const config = h.win.dataLayer.find(args => args[0] === 'config')[2];
+  const config = h.win.dataLayer.find(args => args[0] === 'set')[1];
   assert.equal(config.page_location, 'https://chahatraj.github.io/');
   assert.equal(config.campaign_source, 'linkedin');
   assert.equal(config.campaign_medium, 'social');

@@ -2,6 +2,7 @@
   'use strict';
 
   var measurementId = 'G-QFW0YSWJN1';
+  var containerId = 'GTM-57ZXQW6V';
   var consentKey = 'site-analytics-consent';
   var sections = ['about', 'news', 'publications', 'mentoring', 'teaching', 'talks', 'program-committee', 'stills'];
   var documentExtensions = /\.(pdf|pptx?|docx?|xlsx?|txt|csv|zip)$/i;
@@ -86,7 +87,7 @@
 
     function send(name, params) {
       if (consent !== 'granted' || doc.hidden) return;
-      win.gtag('event', name, params);
+      win.gtag('event', name, Object.assign({ send_to: measurementId }, params));
     }
 
     function clearTimers() {
@@ -128,7 +129,6 @@
       win.gtag('consent', 'default', {
         analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
       });
-      win.gtag('js', new Date());
       var pageUrl = cleanUrl(win.location.href, win.location.href, false);
       var referrer = cleanUrl(doc.referrer || '', win.location.href, false);
       var config = {
@@ -145,10 +145,11 @@
         config['campaign_' + key] = value.replace(/[\u0000-\u001f]/g, '').slice(0, 100);
       });
       if (new URL(win.location.href).searchParams.get('analytics_debug') === '1') config.debug_mode = true;
-      win.gtag('config', measurementId, config);
+      win.gtag('set', config);
+      win.gtag('js', new Date());
       var script = doc.createElement('script');
       script.async = true;
-      script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+      script.src = 'https://www.googletagmanager.com/gtm.js?id=' + containerId;
       doc.head.appendChild(script);
       checkSections();
     }
