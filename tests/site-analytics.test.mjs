@@ -32,15 +32,15 @@ function section(id, { loaded = true, top = 0, bottom = 1600 } = {}) {
     getBoundingClientRect: () => ({ top, bottom, height: bottom - top }) };
 }
 
-function link(href, sectionId = 'publications') {
-  return { getAttribute: () => href, textContent: 'Paper', closest: selector => selector === 'section[id]' ? { id: sectionId } : null };
+function link(href, sectionId = 'publications', paperLink = false) {
+  return { getAttribute: () => href, textContent: 'Paper', closest: selector => selector === 'section[id]' ? { id: sectionId } : selector === '.publication-paper' && paperLink ? {} : null };
 }
 
 function click(anchor) { return { target: { closest: () => anchor } }; }
 
 test('CV and research PDF links keep distinct categories without cache or private query parameters', () => {
   const cv = classifyLink('./files/chahat_cv.pdf?v=hash&email=private@example.org', home, 'about', 'CV');
-  assert.equal(cv.name, 'file_download');
+  assert.equal(cv.name, 'cv_click');
   assert.equal(cv.params.resource_type, 'cv');
   assert.equal(cv.params.link_url, 'https://chahatraj.github.io/files/chahat_cv.pdf');
   assert.equal(cv.params.file_extension, 'pdf');
@@ -50,9 +50,9 @@ test('CV and research PDF links keep distinct categories without cache or privat
 test('classifies external papers, GitHub and internal navigation without guessing on unsafe URLs', () => {
   assert.equal(classifyLink('https://arxiv.org/pdf/2609.40124?x=1', home).params.resource_type, 'paper');
   assert.equal(classifyLink('https://github.com/chahatraj/Vignette', home).params.resource_type, 'github');
-  assert.equal(classifyLink('#mentoring', home).name, 'navigation_click');
+  assert.equal(classifyLink('#mentoring', home).name, 'nav_link_click');
   assert.equal(classifyLink('#mentoring', home).params.section_id, 'mentoring');
-  assert.equal(classifyLink('/files/bad%ZZ.pdf', home).name, 'file_download');
+  assert.equal(classifyLink('/files/bad%ZZ.pdf', home).name, 'publication_link_click');
   assert.equal(classifyLink('#mentoring', home).params.link_url, 'https://chahatraj.github.io/#mentoring');
   assert.equal(classifyLink('/experiments.html', home).params.resource_type, 'papercade');
   assert.equal(classifyLink('https://github.com.evil.example/path', home).params.resource_type, 'other');
@@ -86,7 +86,7 @@ test('nested or dynamically inserted links emit once after regional activation; 
   h.controller.activate();
   h.controller.handleClick(click(link('/files/chahat_cv.pdf?v=abc', 'about')));
   assert.equal(h.events().length, 1);
-  assert.equal(h.events()[0][1], 'file_download');
+  assert.equal(h.events()[0][1], 'cv_click');
   assert.equal(h.events()[0][2].section_id, 'about');
   h.controller.handleClick(click(link('https://github.com/chahatraj/Vignette')));
   assert.equal(h.events().length, 2);
@@ -220,5 +220,28 @@ test('Tag Assistant sessions are flagged as developer traffic without flagging r
     const h = harness(undefined, {}, 'https://chahatraj.github.io/' + suffix);
     h.controller.mount();
     assert.equal(h.win.dataLayer.find(args => args[0] === 'set')[1].debug_mode, expected);
+  }
+});
+
+
+test('event names describe one visitor action without generic duplicate events', () => {
+  const cases = [
+    ['/files/chahat_cv.pdf', 'about', 'cv_click'],
+    ['/files/research_in_4_slides.pdf', 'about', 'research_summary_click'],
+    ['https://github.com/chahatraj', 'about', 'profile_link_click'],
+    ['https://scholar.google.com/citations?user=public', 'about', 'profile_link_click'],
+    ['https://github.com/chahatraj/Vignette', 'publications', 'publication_link_click', true],
+    ['https://arxiv.org/pdf/2505.22897', 'publications', 'publication_link_click'],
+    ['#mentoring', 'about', 'nav_link_click'],
+    ['https://scholar.google.com/citations?user=public', 'publications', 'profile_link_click'],
+    ['/publications.html', 'publications', 'nav_link_click']
+  ];
+  for (const [href, sectionId, expected, paperLink] of cases) {
+    assert.equal(classifyLink(href, home, sectionId, undefined, paperLink).name, expected);
+    const h = harness();
+    h.controller.mount();
+    h.controller.activate();
+    h.controller.handleClick(click(link(href, sectionId, paperLink)));
+    assert.deepEqual(h.events().map(args => args[1]), [expected]);
   }
 });

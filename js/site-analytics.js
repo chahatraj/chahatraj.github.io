@@ -19,7 +19,7 @@
     } catch (error) { return null; }
   }
 
-  function classifyLink(href, base, sectionId, label) {
+  function classifyLink(href, base, sectionId, label, publicationLink) {
     if (!href || href === '#') return null;
     var page = new URL(base);
     var url = cleanUrl(href, base, true);
@@ -29,9 +29,8 @@
     var path = url.pathname.toLowerCase();
     var extension = path.match(documentExtensions);
     var resource = 'internal';
-    var eventName = outbound ? 'click' : 'navigation_click';
+    var eventName;
     if (extension) {
-      eventName = 'file_download';
       resource = /\/chahat_cv\.pdf$/.test(path) ? 'cv' :
         /\/research_in_4_slides\.pdf$/.test(path) ? 'research_summary' :
         /poster/.test(path) ? 'poster' : /slide|\.pptx?$/.test(path) ? 'slides' :
@@ -46,6 +45,11 @@
       resource = url.hash ? 'section' : /\/experiments\.html$/.test(path) ? 'papercade' :
         /\/(news|publications)\.html$/.test(path) ? 'archive' : 'internal';
     }
+    eventName = resource === 'cv' ? 'cv_click' :
+      resource === 'research_summary' ? 'research_summary_click' :
+      publicationLink || resource === 'paper' || resource === 'slides' || resource === 'poster' ? 'publication_link_click' :
+      /^(github|scholar|linkedin|social)$/.test(resource) ? 'profile_link_click' :
+      extension ? 'resource_download' : outbound ? 'outbound_link_click' : 'nav_link_click';
     var params = {
       section_id: sections.indexOf(sectionId) !== -1 ? sectionId : url.hash ? url.hash.slice(1) : 'page',
       resource_type: resource,
@@ -179,7 +183,8 @@
       var link = event.target.closest('a[href]');
       if (!link || link.closest('[data-analytics-controls]')) return;
       var section = link.closest('section[id]');
-      var interaction = classifyLink(link.getAttribute('href'), win.location.href, section && section.id, link.textContent);
+      var paperLink = !!link.closest('.publication-paper');
+      var interaction = classifyLink(link.getAttribute('href'), win.location.href, paperLink ? 'publications' : section && section.id, link.textContent, paperLink);
       if (interaction) send(interaction.name, interaction.params);
     }
 
