@@ -5,7 +5,7 @@ const require = createRequire(import.meta.url);
 const { classifyLink, isSectionVisible, createController } = require('../js/site-analytics.js');
 const home = 'https://chahatraj.github.io/?private=ignored';
 
-function harness(saved, privacy = {}) {
+function harness(saved, privacy = {}, href = home + '&analytics_debug=1') {
   const scripts = [];
   const timers = new Map();
   const sections = new Map();
@@ -17,7 +17,7 @@ function harness(saved, privacy = {}) {
     getElementById: id => sections.get(id) || null
   };
   const win = {
-    addEventListener: () => {}, navigator: privacy, location: new URL(home + '&analytics_debug=1'), innerHeight: 800,
+    addEventListener: () => {}, navigator: privacy, location: new URL(href), innerHeight: 800,
     localStorage: { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value) },
     setTimeout: fn => { timers.set(++timerId, fn); return timerId; }, clearTimeout: id => timers.delete(id)
   };
@@ -171,4 +171,54 @@ test('section dwell excludes loading placeholders, brief scrolling and backgroun
   h.controller.checkSections();
   h.fireTimers();
   assert.equal(h.events().length, 1);
+});
+
+
+test('owner exclusion persists across normal visits and blocks page views and clicks before tag loading', () => {
+  const h = harness(undefined, {}, 'https://chahatraj.github.io/?analytics=off');
+  let replacedUrl;
+  h.win.history = {replaceState: (state, title, href) => { replacedUrl = href; }};
+  h.controller = createController(h.win, h.doc);
+  h.controller.mount();
+  h.controller.activate();
+  h.controller.handleClick(click(link('/files/chahat_cv.pdf')));
+  assert.equal(h.storage.get('site-analytics-consent'), 'denied');
+  assert.equal(replacedUrl, 'https://chahatraj.github.io/');
+  assert.equal(h.scripts.length, 0);
+  assert.equal(h.events().length, 0);
+  assert.match(h.doc.cookie, /Max-Age=0/);
+  h.win.location = new URL('https://chahatraj.github.io/');
+  const next = createController(h.win, h.doc);
+  next.mount();
+  next.activate();
+  next.handleClick(click(link('https://github.com/chahatraj')));
+  assert.equal(h.scripts.length, 0);
+  assert.equal(h.events().length, 0);
+});
+
+test('owner exclusion still blocks the current visit if browser storage is unavailable', () => {
+  const h = harness(undefined, {}, 'https://chahatraj.github.io/?analytics=off');
+  h.win.localStorage = {getItem: () => {throw Error('blocked');}, setItem: () => {throw Error('blocked');}};
+  const controller = createController(h.win, h.doc);
+  controller.mount();
+  controller.activate();
+  assert.equal(h.scripts.length, 0);
+});
+
+test('local and preview hosts never load Google Analytics', () => {
+  for (const hostname of ['localhost', '127.0.0.1', 'preview.example.org']) {
+    const h = harness(undefined, {}, 'http://' + hostname + '/?analytics_debug=1');
+    h.controller.mount();
+    h.controller.activate();
+    assert.equal(h.scripts.length, 0);
+    assert.equal(h.events().length, 0);
+  }
+});
+
+test('Tag Assistant sessions are flagged as developer traffic without flagging regular visitors', () => {
+  for (const [suffix, expected] of [['?gtm_debug=123', true], ['?analytics_debug=1', true], ['', undefined]]) {
+    const h = harness(undefined, {}, 'https://chahatraj.github.io/' + suffix);
+    h.controller.mount();
+    assert.equal(h.win.dataLayer.find(args => args[0] === 'set')[1].debug_mode, expected);
+  }
 });

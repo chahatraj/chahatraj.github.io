@@ -76,6 +76,16 @@
     var privacySignal = win.navigator.globalPrivacyControl === true || win.navigator.doNotTrack === '1';
     var savedDenial = false;
     try { savedDenial = win.localStorage.getItem(consentKey) === 'denied'; } catch (error) {}
+    var locationUrl = new URL(win.location.href);
+    if (locationUrl.searchParams.get('analytics') === 'off') {
+      savedDenial = true;
+      try {
+        win.localStorage.setItem(consentKey, 'denied');
+        locationUrl.searchParams.delete('analytics');
+        if (win.history && win.history.replaceState) win.history.replaceState(null, '', locationUrl.href);
+      } catch (error) {}
+      removeCookies();
+    }
     win['ga-disable-' + measurementId] = true;
 
     function command() { win.dataLayer.push(arguments); }
@@ -112,7 +122,7 @@
     }
 
     function start() {
-      if (initialized || privacySignal || savedDenial) return;
+      if (initialized || privacySignal || savedDenial || win.location.hostname !== 'chahatraj.github.io') return;
       initialized = true;
       win['ga-disable-' + measurementId] = false;
       win.dataLayer = win.dataLayer || [];
@@ -132,7 +142,7 @@
         var key = field === 'campaign' ? 'name' : field;
         config['campaign_' + key] = value.replace(/[\u0000-\u001f]/g, '').slice(0, 100);
       });
-      if (new URL(win.location.href).searchParams.get('analytics_debug') === '1') config.debug_mode = true;
+      if (locationUrl.searchParams.get('analytics_debug') === '1' || locationUrl.searchParams.has('gtm_debug')) config.debug_mode = true;
       win.gtag('set', config);
       win.gtag('js', new Date());
       win.__startRegionalAnalytics = activate;
