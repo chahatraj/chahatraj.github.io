@@ -1,13 +1,13 @@
 .news-calendar-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 238px;
+  grid-template-columns: minmax(0, 1fr) 210px;
   align-items: start;
   gap: clamp(1.5rem, 3vw, 3rem);
 }
 .news-calendar-feed { min-width: 0; }
 .news-calendar-layout .news-list { margin-top: 0; }
 .news-calendar {
-  width: 238px;
+  width: 210px;
   max-width: 100%;
   min-width: 0;
   padding: 0;
@@ -17,16 +17,16 @@
   font-size: 0.78rem;
 }
 .news-calendar-face {
-  padding: 8px 6px 10px;
+  padding: 6px 5px 8px;
   border: 3px solid var(--theme-color);
-  border-radius: 18px;
+  border-radius: 16px;
 }
 .news-calendar-controls {
   display: grid;
-  grid-template-columns: 20px minmax(0, 1fr) 42px 20px;
+  grid-template-columns: 16px minmax(0, 1fr) 36px 16px;
   align-items: center;
   gap: 3px;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.35rem;
 }
 .news-calendar button, .news-calendar select, .news-calendar input {
   font: inherit;
@@ -36,14 +36,14 @@
   border: 0;
   background: transparent;
   font-size: 1.25rem;
-  line-height: 26px;
+  line-height: 24px;
   padding: 0;
   cursor: pointer;
 }
 .news-calendar-controls select, .news-calendar-controls input {
   width: 100%;
   min-width: 0;
-  height: 26px;
+  height: 23px;
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -62,7 +62,7 @@
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   justify-items: center;
-  gap: 4px 0;
+  gap: 3px 0;
   text-align: center;
 }
 .news-calendar-weekdays {
@@ -74,8 +74,8 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: 26px;
-  height: 26px;
+  width: 23px;
+  height: 23px;
   min-height: 0;
   padding: 0;
   border: 0;
@@ -98,7 +98,7 @@
   background: var(--theme-color);
   color: #000;
   outline: 2px solid var(--theme-color);
-  outline-offset: 2px;
+  outline-offset: 1px;
 }
 .news-calendar button:focus-visible, .news-calendar select:focus-visible, .news-calendar input:focus-visible {
   outline: 2px solid var(--theme-color);
