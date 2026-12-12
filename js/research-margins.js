@@ -139,6 +139,7 @@ document.addEventListener('DOMContentLoaded', function () {
       }));
     }
     trail.appendChild(svg);
+    if (window.initializeDoodleThemes) window.initializeDoodleThemes(trail);
   }
   function layout() {
     queued = false;

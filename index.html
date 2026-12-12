@@ -189,8 +189,9 @@
     .research-margin[hidden] { display: none; }
     .research-margin-left { left: var(--gutter-offset, 12px); opacity: 0.9; }
     .research-margin-right { right: var(--gutter-offset, 12px); }
-    body.dark-theme .research-margin { filter: brightness(0) invert(1); opacity: 0.38; }
-    body.dark-theme .research-margin-left { opacity: 0.8; }
+    body.dark-theme .research-margin { filter: none; color: #c8bdac; opacity: 0.72; }
+    body.dark-theme .research-margin-left { opacity: 0.85; }
+    body.dark-theme .research-margin image { filter: none; opacity: 0.9; }
 
     .continuous-section-loading {
       display: flex;
@@ -329,9 +330,9 @@
 
     body.dark-theme .community-doodle {
       color: #eee8dc;
-      filter: url(#community-doodle-transparent);
+      filter: none;
       mix-blend-mode: normal;
-      opacity: 0.65;
+      opacity: 0.85;
     }
 
     .community-doodle:hover {
@@ -702,14 +703,6 @@
             <div class="desc">
               <div class="home-intro">
               <h1 class="home-name">Chahat Raj</h1>
-                <svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
-                  <defs>
-                    <filter id="community-doodle-transparent" color-interpolation-filters="sRGB">
-                      <feColorMatrix type="matrix" values="0 0 0 0 .933  0 0 0 0 .910  0 0 0 0 .863  -.22323 -.75096 -.07581 0 1"/>
-                      <feComposite in2="SourceAlpha" operator="in"/>
-                    </filter>
-                  </defs>
-                </svg>
                 <img class="community-doodle" src="images/community-doodle.png" width="1536" height="1024" alt="Line drawing of eight people with varied hairstyles, head coverings, and glasses"/>
               <p class="home-title">Ph.D. Candidate in Computer Science, George Mason University</p>
               <p class="home-pronunciation">
@@ -826,7 +819,8 @@
     <script src="js/stills-layout.js?v=20260906responsive1"></script>
     <script src="js/news-calendar.js?v=3"></script>
     <script src="js/continuous-scroll.js?v=20261209calendar1"></script>
-    <script src="js/research-margins.js?v=15"></script>
+    <script src="js/doodle-themes.js?v=1"></script>
+    <script src="js/research-margins.js?v=16"></script>
     <script src="js/spotify-now-playing.js?v=10" defer></script>
   </div>
 </div>
