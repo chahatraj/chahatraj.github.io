@@ -17,6 +17,7 @@ function harness(saved, privacy = {}, href = home + '&analytics_debug=1') {
     getElementById: id => sections.get(id) || null
   };
   const win = {
+    Date: { now: () => Date.parse('2030-01-01T00:00:00Z') },
     addEventListener: () => {}, navigator: privacy, location: new URL(href), innerHeight: 800,
     localStorage: { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value) },
     setTimeout: fn => { timers.set(++timerId, fn); return timerId; }, clearTimeout: id => timers.delete(id)
@@ -37,6 +38,60 @@ function link(href, sectionId = 'publications', paperLink = false) {
 }
 
 function click(anchor) { return { target: { closest: () => anchor } }; }
+
+test('short retention replaces legacy analytics cookies once and configures nonrenewing identifiers', () => {
+  const h = harness();
+  assert.match(h.doc.cookie, /Max-Age=0/);
+  h.controller.mount();
+  const config = h.win.dataLayer.find(args => args[0] === 'set')[1];
+  assert.equal(config.cookie_expires, 60 * 24 * 60 * 60);
+  assert.equal(config.cookie_update, false);
+  assert.equal(h.storage.has('site-analytics-retention'), false);
+  h.controller.activate();
+  h.doc.cookie = '_ga=new-short-lived-cookie';
+  createController(h.win, h.doc);
+  assert.equal(h.doc.cookie, '_ga=new-short-lived-cookie');
+});
+
+test('denied and privacy-signal visits never save an analytics-retention marker', () => {
+  for (const h of [harness('denied'), harness(undefined, {globalPrivacyControl: true}), harness(undefined, {doNotTrack: '1'}), harness()]) {
+    h.controller.mount();
+    assert.equal(h.storage.has('site-analytics-retention'), false);
+  }
+});
+
+test('privacy controls do not emit an analytics click', () => {
+  const h = harness();
+  h.controller.mount();
+  h.controller.activate();
+  h.controller.handleClick(click({ closest: selector => selector === '[data-analytics-controls]' ? {} : null }));
+  assert.equal(h.events().length, 0);
+});
+
+test('open pages stop across a regional transition, including a suspended page, without blocking fresh post-transition pages', () => {
+  const cutoff = Date.parse('2027-05-12T00:00:00Z');
+  for (const suspended of [false, true]) {
+    const h = harness();
+    let now = cutoff - 1000;
+    h.win.Date = {now: () => now};
+    const controller = createController(h.win, h.doc);
+    controller.mount();
+    controller.activate();
+    assert.equal(controller.getConsent(), 'granted');
+    now = cutoff;
+    if (!suspended) h.fireTimers();
+    controller.handleClick(click(link('/files/chahat_cv.pdf')));
+    assert.equal(controller.getConsent(), 'denied');
+    assert.equal(h.win['ga-disable-G-QFW0YSWJN1'], true);
+    controller.activate();
+    assert.equal(controller.getConsent(), 'denied');
+    assert.equal(h.events().length, 0);
+  }
+  const h = harness();
+  h.controller.mount();
+  h.controller.activate();
+  assert.equal(h.controller.getConsent(), 'granted');
+});
 
 test('CV and research PDF links keep distinct categories without cache or private query parameters', () => {
   const cv = classifyLink('./files/chahat_cv.pdf?v=hash&email=private@example.org', home, 'about', 'CV');

@@ -1,0 +1,335 @@
+{
+  "reviewedAt": "2026-12-12",
+  "groups": [
+    {
+      "id": "existing",
+      "regions": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        },
+        {
+          "code": "NZ",
+          "name": "New Zealand"
+        },
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "basis": "Basic non-advertising statistics with disclosure and browser refusal.",
+      "sources": [
+        "https://www.oaic.gov.au/about-the-OAIC/our-corporate-information/plans-policies-and-procedures/privacy-policy",
+        "https://www.privacy.org.nz/about-us/opc-policies/our-cookie-policy/"
+      ]
+    },
+    {
+      "id": "asia-notice",
+      "regions": [
+        {
+          "code": "KH",
+          "name": "Cambodia"
+        },
+        {
+          "code": "PK",
+          "name": "Pakistan"
+        }
+      ],
+      "basis": "No currently applicable general prior-consent rule identified for this private statistical website. No new visitor-facing notice is required for the assessed grounds.",
+      "sources": [
+        "https://www.dlapiperdataprotection.com/guide.pdf?c=PK",
+        "https://cambodiacounsel.com/data-privacy-2/"
+      ]
+    },
+    {
+      "id": "africa-private-site",
+      "regions": [
+        {
+          "code": "ER",
+          "name": "Eritrea"
+        },
+        {
+          "code": "GW",
+          "name": "Guinea-Bissau"
+        },
+        {
+          "code": "NA",
+          "name": "Namibia"
+        },
+        {
+          "code": "SD",
+          "name": "Sudan"
+        },
+        {
+          "code": "SL",
+          "name": "Sierra Leone"
+        },
+        {
+          "code": "SS",
+          "name": "South Sudan"
+        }
+      ],
+      "basis": "No applicable general private-site prior-consent regime identified; nonsensitive statistical use only. ER/GW/SS/SD evidence is less direct than NA/SL.",
+      "sources": [
+        "https://www.dlapiperdataprotection.com/?c=NA&t=law",
+        "https://dataprotection.africa/guinea-bissau/",
+        "https://moice.gov.sl/data-protection-and-right-to-access-information-bill-passes-second-reading-in-parliament/",
+        "https://www.lukaswojcik.com/consent-weltkarte/?lang=en"
+      ]
+    },
+    {
+      "id": "middle-east-private-site",
+      "regions": [
+        {
+          "code": "IQ",
+          "name": "Iraq"
+        },
+        {
+          "code": "KW",
+          "name": "Kuwait"
+        },
+        {
+          "code": "YE",
+          "name": "Yemen"
+        }
+      ],
+      "basis": "Ordinary private academic website; Kuwait CITRA rules apply to licensees rather than this website. No applicable general prior-consent rule identified for this use.",
+      "sources": [
+        "https://gem-report-education-profiles.unesco.org/northern-africa-and-western-asia/iraq/_technology.html",
+        "https://chambers.com/downloads/gpg/1129/016_kuwait.pdf",
+        "https://hemaiahcenter.org/en/the-yemeni-laws-governing-collection-of-personal-data/"
+      ]
+    },
+    {
+      "id": "pacific-private-site",
+      "regions": [
+        {
+          "code": "CK",
+          "name": "Cook Islands"
+        },
+        {
+          "code": "FJ",
+          "name": "Fiji"
+        },
+        {
+          "code": "FM",
+          "name": "Micronesia"
+        },
+        {
+          "code": "MH",
+          "name": "Marshall Islands"
+        },
+        {
+          "code": "NR",
+          "name": "Nauru"
+        },
+        {
+          "code": "NU",
+          "name": "Niue"
+        },
+        {
+          "code": "PG",
+          "name": "Papua New Guinea"
+        },
+        {
+          "code": "PW",
+          "name": "Palau"
+        },
+        {
+          "code": "SB",
+          "name": "Solomon Islands"
+        },
+        {
+          "code": "TL",
+          "name": "East Timor"
+        },
+        {
+          "code": "TV",
+          "name": "Tuvalu"
+        },
+        {
+          "code": "WS",
+          "name": "Samoa (western)"
+        }
+      ],
+      "basis": "No applicable general private-site prior-consent requirement identified. Marshall Islands 2025 Act is government/contractor scoped, not an assertion that it has no law.",
+      "sources": [
+        "https://unctad.org/system/files/official-document/dtlecde2024d6_en.pdf",
+        "https://www.ict.gov.pg/data-governance-and-data-protection-bill-2026/",
+        "https://www.pmoffice.gov.ck/2026/05/20/government-tables-cybercrime-legislation-amendment-bill-strengthening-the-law-to-keep-cook-islanders-safe-online/",
+        "https://www.anc.tl/news/timor-leste-delegation-joins-asean-digital-and-telecommunications-meetings-in-yangon/",
+        "https://www.cybersecuritydatabase.org/en/documents/mh-personal-data-protection-act-2025/"
+      ]
+    },
+    {
+      "id": "belize-small-operator",
+      "regions": [
+        {
+          "code": "BZ",
+          "name": "Belize"
+        }
+      ],
+      "basis": "Noncommercial academic website falls within small-operator exemption; no health service, data trading, credit or regulated business.",
+      "sources": [
+        "https://digitalagenda.gov.bz/wp-content/uploads/2023/06/03%20-%20CCA%20-%20Data%20Protection%20Act.pdf"
+      ]
+    },
+    {
+      "id": "india-transition",
+      "regions": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "basis": "DPDP substantive consent duties commence later. Automatic denial begins before 13 May 2027; no assertion India is permanently consent-free.",
+      "sources": [
+        "https://www.meity.gov.in/static/uploads/2025/11/c56ceae6c383460ca69577428d36828b.pdf"
+      ],
+      "expiresBefore": "2027-05-12T00:00:00Z"
+    },
+    {
+      "id": "americas-private-site",
+      "regions": [
+        {
+          "code": "HN",
+          "name": "Honduras"
+        },
+        {
+          "code": "KN",
+          "name": "St Kitts & Nevis"
+        },
+        {
+          "code": "SR",
+          "name": "Suriname"
+        },
+        {
+          "code": "VC",
+          "name": "St Vincent"
+        }
+      ],
+      "basis": "No currently applicable general private-site prior-consent requirement identified; KN Act has uncommenced provisions, SR privacy bill pending; VC public-authority scope does not cover this site.",
+      "sources": [
+        "https://www.congresonacional.hn/noticias/6ae2c75b0174ce8e89e66c6f",
+        "https://uwi.edu/data-protection/resources-external-skn",
+        "https://www.dna.sr/wetgeving/ontwerpwetten-bij-dna/in-behandeling/",
+        "https://lexlint.io/law/vc"
+      ]
+    },
+    {
+      "id": "us-territories",
+      "regions": [
+        {
+          "code": "AS",
+          "name": "Samoa (American)"
+        },
+        {
+          "code": "MP",
+          "name": "Northern Mariana Islands"
+        },
+        {
+          "code": "VI",
+          "name": "Virgin Islands (US)"
+        },
+        {
+          "code": "GU",
+          "name": "Guam"
+        }
+      ],
+      "basis": "US private academic website model with disclosure and refusal; no applicable general cookie prior-opt-in rule identified.",
+      "sources": [
+        "https://americansamoa.noaa.gov/privacy.html",
+        "https://practiceguides.chambers.com/practice-guides/investing-in-2026/us-virgin-islands/",
+        "https://lexlint.org/law/us/mp",
+        "https://lexlint.org/law/us/gu"
+      ]
+    },
+    {
+      "id": "grenada-transition",
+      "regions": [
+        {
+          "code": "GD",
+          "name": "Grenada"
+        }
+      ],
+      "basis": "2023 Act enacted but no operative commencement identified in current specialist review. Date-specific decision, not absence of an enacted law.",
+      "sources": [
+        "https://laws.gov.gd/index.php/acts/971-act-no-1-of-2023-data-protection-2023",
+        "https://www.commonwealthlawyers.com/wp-content/uploads/2025/04/Harmonising-Data-Protection-Legislation-Justine-Collins.pdf"
+      ]
+    },
+    {
+      "id": "additional-private-site",
+      "regions": [
+        {
+          "code": "AF",
+          "name": "Afghanistan"
+        },
+        {
+          "code": "AI",
+          "name": "Anguilla"
+        },
+        {
+          "code": "GY",
+          "name": "Guyana"
+        },
+        {
+          "code": "MV",
+          "name": "Maldives"
+        },
+        {
+          "code": "TC",
+          "name": "Turks & Caicos Is"
+        }
+      ],
+      "basis": "No operative general private-site prior-consent requirement identified in the published review. AF has weaker evidence due opaque recent law changes; GY has enacted but uncommenced legislation.",
+      "sources": [
+        "https://globalprivacyassembly.com/wp-content/uploads/2025/10/WG-AID-Annual-Report-2025.pdf",
+        "https://practiceguides-1-0-prod.azurewebsites.net/practice-guides/doing-business-in-2026/maldives",
+        "https://www.inplp.com/publications/understanding-data-protection-in-anguilla",
+        "https://www.uwi.edu/data-protection/?q=resources-external-tci",
+        "https://www.fhylaw-gy.com/insights/guyanas-data-protection-act-2023"
+      ]
+    },
+    {
+      "id": "aruba-private-site",
+      "regions": [
+        {
+          "code": "AW",
+          "name": "Aruba"
+        }
+      ],
+      "basis": "Purpose reasonably justified by controller interest; information on request under Article 4; Google processor disclosure excluded from third-party disclosure. No new upfront footer notice needed.",
+      "sources": [
+        "https://deugdelijkbestuuraruba.org/wp-content/uploads/2016/04/Landsverordening-Persoonregistratie-9-6-2011.pdf"
+      ]
+    },
+    {
+      "id": "vatican-scope",
+      "regions": [
+        {
+          "code": "VA",
+          "name": "Vatican City"
+        }
+      ],
+      "basis": "Law DCLVII concerns Governatorate processing, not this independent US portfolio.",
+      "sources": [
+        "https://vaticanstate.va/phocadownload/leggi-decreti/normativa-generale/N.%20DCLVII.pdf"
+      ]
+    },
+    {
+      "id": "sri-lanka-transition",
+      "regions": [
+        {
+          "code": "LK",
+          "name": "Sri Lanka"
+        }
+      ],
+      "basis": "Core processing duties commence January 1, 2027. Temporary grant stops one day before that date; eligibility must be reviewed under the new operative requirements.",
+      "sources": [
+        "https://www.dpa.gov.lk/Background"
+      ],
+      "expiresBefore": "2026-12-31T00:00:00Z"
+    }
+  ]
+}

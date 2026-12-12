@@ -4,6 +4,7 @@
   var measurementId = 'G-QFW0YSWJN1';
   var containerId = 'GTM-57ZXQW6V';
   var consentKey = 'site-analytics-consent';
+  var regionalTransitions = [1798675200000,1810080000000];
   var sections = ['about', 'news', 'publications', 'mentoring', 'teaching', 'talks', 'program-committee', 'stills'];
   var documentExtensions = /\.(pdf|pptx?|docx?|xlsx?|txt|csv|zip)$/i;
 
@@ -77,9 +78,17 @@
     var initialized = false;
     var sectionTimers = new Map();
     var viewed = new Set();
+    var now = function() { return win.Date ? win.Date.now() : Date.now(); };
+    var nextTransition = regionalTransitions.find(function(time) { return time > now(); });
+    var transitionStopped = false;
     var privacySignal = win.navigator.globalPrivacyControl === true || win.navigator.doNotTrack === '1';
     var savedDenial = false;
     try { savedDenial = win.localStorage.getItem(consentKey) === 'denied'; } catch (error) {}
+    var retentionMigrated = false;
+    try {
+      retentionMigrated = win.localStorage.getItem('site-analytics-retention') === '60d-v1';
+      if (!retentionMigrated) removeCookies();
+    } catch (error) { removeCookies(); }
     var locationUrl = new URL(win.location.href);
     if (locationUrl.searchParams.get('analytics') === 'off') {
       savedDenial = true;
@@ -95,13 +104,29 @@
     function command() { win.dataLayer.push(arguments); }
 
     function send(name, params) {
-      if (consent !== 'granted' || doc.hidden) return;
+      if (stopAtTransition() || consent !== 'granted' || doc.hidden) return;
       win.gtag('event', name, Object.assign({ send_to: measurementId }, params));
     }
 
     function clearTimers() {
       sectionTimers.forEach(function(timer) { win.clearTimeout(timer); });
       sectionTimers.clear();
+    }
+
+    function stopAtTransition() {
+      if (!transitionStopped && nextTransition && now() >= nextTransition) {
+        transitionStopped = true;
+        consent = 'denied';
+        win['ga-disable-' + measurementId] = true;
+        clearTimers();
+        removeCookies();
+      }
+      return transitionStopped;
+    }
+
+    function scheduleTransition() {
+      if (!nextTransition || stopAtTransition() || consent !== 'granted') return;
+      win.setTimeout(scheduleTransition, Math.min(nextTransition - now(), 86400000));
     }
 
     function checkSections() {
@@ -136,6 +161,8 @@
       var config = {
         page_location: pageUrl.href,
         page_referrer: doc.referrer && referrer ? referrer.origin + '/' : '',
+        cookie_expires: 5184000,
+        cookie_update: false,
         allow_google_signals: false,
         allow_ad_personalization_signals: false
       };
@@ -157,9 +184,14 @@
     }
 
     function activate() {
-      if (!initialized || privacySignal || savedDenial || consent === 'granted') return;
+      if (!initialized || privacySignal || savedDenial || consent === 'granted' || stopAtTransition()) return;
       consent = 'granted';
+      if (!retentionMigrated) {
+        try { win.localStorage.setItem('site-analytics-retention', '60d-v1'); } catch (error) {}
+        retentionMigrated = true;
+      }
       win['ga-disable-' + measurementId] = false;
+      scheduleTransition();
       doc.addEventListener('click', handleClick);
       win.addEventListener('scroll', checkSections, { passive: true });
       win.addEventListener('resize', checkSections, { passive: true });
@@ -199,6 +231,8 @@
 
     function mount() {
       win.addEventListener('storage', handleStorage);
+      win.addEventListener('pageshow', stopAtTransition);
+      doc.addEventListener('visibilitychange', stopAtTransition);
       start();
     }
 
