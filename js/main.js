@@ -224,12 +224,14 @@ document.addEventListener('DOMContentLoaded', function() {
 				'<button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="true">' +
 					'<span class="theme-toggle-icon" aria-hidden="true">☀</span>' +
 					'<span class="theme-toggle-text">Light</span>' +
+					'<span class="spell-label" aria-hidden="true">nox</span>' +
 				'</button>' +
 			'</div>'
 		);
 		var $button = $toggle.find('.theme-toggle');
 		var $icon = $toggle.find('.theme-toggle-icon');
 		var $text = $toggle.find('.theme-toggle-text');
+		var $spell = $toggle.find('.spell-label');
 		var transitionResetFrame = null;
 
 		var applyTheme = function(dark) {
@@ -246,6 +248,7 @@ document.addEventListener('DOMContentLoaded', function() {
 				? '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M22.6 13c2 6-2.2 11-7.4 10.5-5.5-.4-8.2-5.1-6.2-10.1 2-5 10.9-6.2 13.6-.4Z"/><path d="m15 3 .5 3M25 6l-2 2M29 15l-3 .4M25 26l-2-2M15 29l.3-3M5 25l2.3-2M2 15l3 .4M6 5l2 2.5M12 14v1m7-1v1m-6.5 3q3 3 5.5-.2"/></svg>'
 				: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M19 4C9 2 3 11 6 20c3 8 14 9 20 2-9 1-16-9-7-18Z"/><path d="M9 16q2 2 4-.5m-1 6q2 1 3-.8M24 4l.5 2.8L27 8l-2.7.6L23 11l-.3-2.7L20 7l2.8-.5Z"/></svg>');
 			$text.text(dark ? 'Light' : 'Dark');
+			$spell.text(dark ? 'lumos' : 'nox');
 			transitionResetFrame = window.requestAnimationFrame(function() {
 				transitionResetFrame = window.requestAnimationFrame(function() {
 					document.documentElement.classList.remove('theme-switching');

@@ -8764,9 +8764,11 @@ p a {
   border-radius: 12px;
   background: transparent;
   color: rgba(0, 0, 0, 0.72);
-  width: 36px;
+  width: auto;
+  min-width: 36px;
+  gap: 0.35rem;
   height: 36px;
-  padding: 0;
+  padding: 0 0.2rem;
   cursor: pointer;
   font-family: "Figtree", Arial, sans-serif;
   font-size: 12px;
@@ -8774,6 +8776,17 @@ p a {
   line-height: 1;
   opacity: 1;
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+.theme-toggle .spell-label {
+  font-family: 'Kalam', cursive;
+  font-size: 14px;
+  font-weight: 300;
+  color: inherit;
+}
+
+body.dark-theme .theme-toggle .spell-label {
+  color: #eee8dc;
 }
 
 .theme-toggle:hover,
